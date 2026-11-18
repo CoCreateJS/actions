@@ -1,5 +1,5 @@
 import Observer from "@cocreate/observer";
-import { queryElements, uuid } from "@cocreate/utils";
+import { queryElements, uid } from "@cocreate/utils";
 import "@cocreate/element-prototype";
 
 const attribute = "actions";
@@ -122,7 +122,7 @@ function handleClick(event) {
     // Action selectors are parsed by queryElements, not the attribute AST.
     const actionList = (target.attributes.getNamedItem(attribute)?.value || "").split(/\s*,\s*/);
     const stagedActions = [];
-    const invocation = pendingInvocations.get(target) || { invocationId: uuid(6) };
+    const invocation = pendingInvocations.get(target) || { invocationId: uid(6) };
     invocation.event = event;
     pendingInvocations.delete(target);
     for (const action of actionList) {
@@ -161,7 +161,7 @@ async function invokeActionTarget(target) {
 
     initEvent(target);
     return new Promise((resolve, reject) => {
-        const invocation = { invocationId: uuid(6), resolve, reject };
+        const invocation = { invocationId: uid(6), resolve, reject };
         // The click handler consumes this invocation and settles it in finishChain.
         pendingInvocations.set(target, invocation);
         try {
@@ -210,7 +210,7 @@ async function runAction(stagedActions, index, element, invocation) {
         let name = actionName.split(".")[0];
         currentAction.method = actionName.substring(name.length + 1);
         currentAction.name = actionName = name;
-        currentAction.endEvent =  uuid(6);
+        currentAction.endEvent =  uid(6);
     }
 
     const actionDefinition = actionDefinitions[actionName];
