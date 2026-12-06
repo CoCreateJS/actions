@@ -1,17 +1,20 @@
 {
   "name": "@cocreate/actions",
   "version": "3.0.0",
-  "description": "Chain multiple component executions to generate your desired logic, when one action is complete next one will start. The sequence goes until all actions have been completed. Vanilla javascript, easily configured using HTML5 attributes and/or JavaScript API.",
+  "description": "Composable browser action pipeline for sequencing registered CoCreate component operations through HTML attributes or JavaScript, with completion-aware execution.",
   "keywords": [
+    "javascript",
+    "browser",
     "actions",
-    "chain-functions",
-    "low-code",
+    "workflow",
+    "automation",
+    "declarative",
+    "html",
+    "components",
+    "composable",
+    "pipeline",
     "realtime",
-    "realtime-framework",
-    "collaboration",
-    "shared-editing",
-    "html5-framework",
-    "javascript-framework"
+    "cocreatejs"
   ],
   "publishConfig": {
     "access": "public"
