@@ -40,16 +40,11 @@
   },
   "main": "./src/index.js",
   "devDependencies": {
-    "@cocreate/webpack": "^2.0.2"
+    "@cocreate/webpack": "^3.0.0"
   },
   "dependencies": {
-    "@cocreate/element-prototype": "^2.0.2",
-    "@cocreate/observer": "^2.0.2",
-    "@cocreate/utils": "^2.0.3"
-  },
-  "allowScripts": {
-    "@cocreate/observer@1.19.0": true,
-    "@cocreate/utils@1.42.2": true,
-    "@cocreate/webpack@1.4.3": true
+    "@cocreate/element-prototype": "^3.0.0",
+    "@cocreate/observer": "^3.0.0",
+    "@cocreate/utils": "^3.0.0"
   }
 }
