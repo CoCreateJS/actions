@@ -1,6 +1,6 @@
 {
   "name": "@cocreate/actions",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Composable browser action pipeline for sequencing registered CoCreate component operations through HTML attributes or JavaScript, with completion-aware execution.",
   "keywords": [
     "javascript",
