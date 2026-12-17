@@ -120,18 +120,31 @@ function handleClick(event) {
     setErrorMessage(target);
 
     // Action selectors are parsed by queryElements, not the attribute AST.
-    const actionList = (target.attributes.getNamedItem(attribute)?.value || "").split(/\s*,\s*/);
+    const source = target.attributes.getNamedItem(attribute)?.value || "";
     const stagedActions = [];
     const invocation = pendingInvocations.get(target) || { invocationId: uid(6) };
     invocation.event = event;
     pendingInvocations.delete(target);
-    for (const action of actionList) {
-        let [name, params] = action.split("(");
-        if (params) params = params.substring(0, params.length - 1);
-
-        stagedActions.push({ name, params });
+    let start = 0, depth = 0, quote = "", escaped = false;
+    for (let i = 0; i <= source.length; i++) {
+        const char = source[i];
+        if (quote) {
+            if (escaped) escaped = false;
+            else if (char === "\\") escaped = true;
+            else if (char === quote) quote = "";
+        } else if (char === "'" || char === '"' || char === "`") quote = char;
+        else if (char === "(") depth++;
+        else if (char === ")") depth--;
+        if (i === source.length || (char === "," && !quote && depth === 0)) {
+            const action = source.slice(start, i).trim();
+            start = i + 1;
+            if (!action) continue;
+            const open = action.indexOf("(");
+            const name = (open < 0 ? action : action.slice(0, open)).trim();
+            const params = open < 0 ? undefined : action.slice(open + 1, -1).trim();
+            stagedActions.push({ name, params });
+        }
     }
-
     runAction(stagedActions, 0, target, invocation);
 }
 
