@@ -201,7 +201,7 @@ Modules register their actions on import. Commonly available names include:
 | `delete` | `deleted` | `@cocreate/elements` |
 | `reset` | `reset` | `@cocreate/elements` |
 | `render` | `render` | `@cocreate/render` |
-| `click`, `toggle`, `hover`, `input`, `change`, `focus`, `blur`, and every other event prefix | `<name>End` | `@cocreate/events` |
+| `click`, `toggle`, `hover`, `input`, `change`, `focus`, `blur`, and every other event prefix | `<name>End` | `@cocreate/elements` |
 | Any provider declared with `api="name"` | per run | `@cocreate/api` |
 
 Because event prefixes are registered as actions, a binding can be invoked as a step rather than by user interaction:
