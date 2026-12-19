@@ -93,6 +93,7 @@ function createActions() {
         document, Element, HTMLCollection: class {}, NodeList: class {},
         Event, CustomEvent, Error, Promise, URL, setTimeout, clearTimeout,
         console: { log() {}, error() {} },
+        uid: () => `invocation-${++nextId}`,
         uuid: () => `invocation-${++nextId}`,
         queryElements: ({ selector }) => selections.get(selector) || [],
         CoCreate: {}, location: { href: 'https://example.test/' },
