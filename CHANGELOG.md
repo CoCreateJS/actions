@@ -1,3 +1,11 @@
+## [3.0.3](https://github.com/CoCreateJS/actions/compare/v3.0.2...v3.0.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* ensure unique invocation IDs in createActions context ([08d4215](https://github.com/CoCreateJS/actions/commit/08d4215a36d992fe0f607bfe3e0b2b7842a23ded))
+* update [@cocreate](https://github.com/cocreate) dependencies ([b8a7976](https://github.com/CoCreateJS/actions/commit/b8a7976338f925fa961e9d61ac3d7a59f9e18ce4))
+
 ## [3.0.2](https://github.com/CoCreateJS/actions/compare/v3.0.1...v3.0.2) (2026-12-10)
 
 
